@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Fitness Tracker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101312;color:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:22px}
+h1{font-size:27px;margin-bottom:5px}
+h2{font-size:19px;margin-top:25px}
+.sub{color:#999;font-size:14px}
+nav{display:flex;gap:8px;overflow:auto;margin:25px 0}
+button{background:#242b29;color:white;border:1px solid #39423e;border-radius:12px;padding:12px;font-size:14px}
+nav button{white-space:nowrap}
+.card{background:#1b211f;border:1px solid #303a35;border-radius:16px;padding:16px;margin:12px 0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;background:#111815;border:1px solid #414b45;border-radius:9px;color:white;font-size:15px}
+label{font-size:13px;color:#bbb}
+.primary{background:#167c54;border:0;width:100%;font-weight:bold}
+.item{border-bottom:1px solid #343b37;padding:12px 0}
+.item:last-child{border:0}
+.metric{font-size:25px;font-weight:bold}
+.small{color:#aaa;font-size:12px}
+</style>
+</head>
+<body>
+<h1>My Fitness Tracker</h1>
+<div class="sub">Mi diario de entrenamiento y progreso</div>
+
+<nav>
+<button onclick="show('home')">Inicio</button>
+<button onclick="show('workout')">Entrenamiento</button>
+<button onclick="show('body')">Composición</button>
+<button onclick="show('records')">Récords</button>
+</nav>
+
+<main id="app"></main>
+
+<script>
+const getData=()=>JSON.parse(localStorage.getItem('fitness')||'{"workouts":[],"body":[],"records":[]}');
+const save=d=>localStorage.setItem('fitness',JSON.stringify(d));
+const app=document.getElementById('app');
+
+function show(page){
+let d=getData();
+if(page==='home'){
+app.innerHTML=`
+<h2>Mi progreso</h2>
+<div class="card"><div class="small">Sesiones registradas</div><div class="metric">${d.workouts.length}</div></div>
+<div class="card"><div class="small">Mediciones corporales</div><div class="metric">${d.body.length}</div></div>
+<div class="card"><div class="small">Récords personales</div><div class="metric">${d.records.length}</div></div>
+<h2>Actividad reciente</h2>
+${d.workouts.slice(-5).reverse().map(w=>`<div class="item">${w.date} · ${w.type}<div class="small">${w.duration} min · ${w.distance||0} millas · ${w.calories||0} kcal</div></div>`).join('')||'<p class="sub">Todavía no hay entrenamientos.</p>'}
+<button onclick="exportData()">Exportar mis datos</button>`;
+}
+if(page==='workout'){
+app.innerHTML=`
+<h2>Registrar entrenamiento</h2>
+<div class="card">
+<label>Fecha</label><input id="date" type="date" value="${today()}">
+<label>Tipo de actividad</label>
+<select id="type"><option>Pesas - tren superior</option><option>Pesas - tren inferior</option><option>Caminadora</option><option>Caminata exterior</option><option>Pilates</option><option>Descanso activo</option><option>Otro</option></select>
+<label>Duración (minutos)</label><input id="duration" type="number">
+<label>Distancia (millas)</label><input id="distance" type="number" step=".01">
+<label>Calorías quemadas</label><input id="calories" type="number">
+<label>Velocidad promedio (mph)</label><input id="speed" type="number" step=".1">
+<label>Inclinación</label><input id="incline" type="number" step=".1">
+<label>Notas</label><textarea id="notes"></textarea>
+<button class="primary" onclick="addWorkout()">Guardar entrenamiento</button>
+</div>
+<h2>Historial</h2>
+${d.workouts.slice().reverse().map(w=>`<div class="item">${w.date} · ${w.type}<div class="small">${w.duration} min · ${w.distance} mi · ${w.calories} kcal</div></div>`).join('')}`;
+}
+if(page==='body'){
+app.innerHTML=`
+<h2>Composición corporal</h2>
+<div class="card">
+<label>Fecha</label><input id="date" type="date" value="${today()}">
+<label>Peso (kg)</label><input id="weight" type="number" step=".01">
+<label>Masa grasa (kg)</label><input id="fat" type="number" step=".01">
+<label>Grasa corporal (%)</label><input id="percent" type="number" step=".1">
+<label>Masa muscular (kg)</label><input id="muscle" type="number" step=".01">
+<label>Método de medición</label><select id="method"><option>InBody</option><option>Báscula doméstica</option><option>Otro</option></select>
+<button class="primary" onclick="addBody()">Guardar medición</button>
+</div>
+<h2>Historial de mediciones</h2>
+${d.body.slice().reverse().map(b=>`<div class="item">${b.date}<div class="small">${b.weight} kg · ${b.percent}% grasa · ${b.muscle} kg músculo</div></div>`).join('')}`;
+}
+if(page==='records'){
+app.innerHTML=`
+<h2>Récords personales</h2>
+<div class="card">
+<label>Ejercicio</label><input id="exercise" placeholder="Ej. Hip thrust">
+<label>Fecha</label><input id="date" type="date" value="${today()}">
+<label>Peso (lb)</label><input id="weight" type="number" step=".5">
+<label>Repeticiones</label><input id="reps" type="number">
+<label>Notas</label><textarea id="notes"></textarea>
+<button class="primary" onclick="addRecord()">Guardar récord</button>
+</div>
+${d.records.slice().reverse().map(r=>`<div class="item">${r.exercise}<div class="small">${r.weight} lb · ${r.reps} repeticiones · ${r.date}</div></div>`).join('')}`;
+}
+}
+
+function today(){return new Date().toLocaleDateString('en-CA')}
+function addWorkout(){
+let d=getData();
+d.workouts.push({date:val('date'),type:val('type'),duration:val('duration'),distance:val('distance'),calories:val('calories'),speed:val('speed'),incline:val('incline'),notes:val('notes')});
+save(d);show('workout');alert('Entrenamiento guardado');
+}
+function addBody(){
+let d=getData();
+d.body.push({date:val('date'),weight:val('weight'),fat:val('fat'),percent:val('percent'),muscle:val('muscle'),method:val('method')});
+save(d);show('body');alert('Medición guardada');
+}
+function addRecord(){
+let d=getData();
+d.records.push({exercise:val('exercise'),date:val('date'),weight:val('weight'),reps:val('reps'),notes:val('notes')});
+save(d);show('records');alert('Récord guardado');
+}
+function val(id){return document.getElementById(id).value}
+function exportData(){
+let blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mis-datos-fitness.json';a.click();
+URL.revokeObjectURL(a.href);
+}
+show('home');
+</script>
+</body>
+</html>
