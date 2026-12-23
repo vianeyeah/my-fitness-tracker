@@ -4,125 +4,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi Fitness Tracker</title>
+<meta name="theme-color" content="#080b09">
+<title>MY FITNESS TRACKER</title>
 <style>
+:root{
+ --bg:#080b09;--panel:#111713;--panel2:#171f1a;
+ --green:#35d07f;--green2:#1b9c5c;--muted:#89958d;
+ --line:#26332b;--white:#f4f8f5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101312;color:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:22px}
-h1{font-size:27px;margin-bottom:5px}
-h2{font-size:19px;margin-top:25px}
-.sub{color:#999;font-size:14px}
-nav{display:flex;gap:8px;overflow:auto;margin:25px 0}
-button{background:#242b29;color:white;border:1px solid #39423e;border-radius:12px;padding:12px;font-size:14px}
-nav button{white-space:nowrap}
-.card{background:#1b211f;border:1px solid #303a35;border-radius:16px;padding:16px;margin:12px 0}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;background:#111815;border:1px solid #414b45;border-radius:9px;color:white;font-size:15px}
-label{font-size:13px;color:#bbb}
-.primary{background:#167c54;border:0;width:100%;font-weight:bold}
-.item{border-bottom:1px solid #343b37;padding:12px 0}
+body{margin:0;background:var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding:22px 18px 100px;max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 28px}
+.brand{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:800}
+.date-label{font-size:12px;color:var(--muted)}
+h1{font-size:30px;letter-spacing:-1px;margin:8px 0}
+h2{font-size:19px;margin:28px 0 14px}
+h3{font-size:15px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.5}
+.sub{color:var(--muted);font-size:13px}
+.green{color:var(--green)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;
+ scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{white-space:nowrap;flex-shrink:0;border:1px solid var(--line);
+ background:var(--panel);color:#aeb9b1;padding:11px 15px;border-radius:30px;
+ font-size:12px}
+nav button.active{background:var(--green);color:#06110a;border-color:var(--green);font-weight:800}
+.card{background:linear-gradient(145deg,#151e18,#101511);
+ border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0}
+.hero{background:radial-gradient(circle at 90% 10%,#17472e 0,#102017 35%,#101511 75%);
+ border:1px solid #28583b;border-radius:24px;padding:23px;margin:12px 0 18px}
+.hero .eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800}
+.hero h1{font-size:31px;margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.metric{font-size:27px;font-weight:750;letter-spacing:-1px;margin:8px 0 3px}
+.metric-label{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center}
+.section-head h2{margin-bottom:10px}
+.pill{font-size:10px;color:var(--green);background:#153323;padding:6px 9px;border-radius:20px}
+button{font-family:inherit;cursor:pointer}
+.action{background:var(--green);color:#06110a;border:0;border-radius:13px;
+ padding:14px 17px;font-weight:800;width:100%;font-size:14px;margin-top:10px}
+.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);
+ border-radius:12px;padding:10px 13px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;
+ background:#0b100d;border:1px solid #2b3930;border-radius:11px;
+ color:var(--white);font-size:15px}
+label{font-size:12px;color:#aeb9b1}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}
-.metric{font-size:25px;font-weight:bold}
-.small{color:#aaa;font-size:12px}
+.small{font-size:11px;color:var(--muted);margin-top:5px}
+.bar-wrap{height:9px;background:#253129;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar{height:100%;background:var(--green);border-radius:20px}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+ min-height:57px;text-align:center;padding:8px 2px;font-size:11px;color:var(--muted)}
+.day strong{display:block;color:var(--white);font-size:13px;margin-bottom:5px}
+.day.work{border-color:#237847;background:#102519}
+.day.rest{border-color:#59645c}
+.day.today{outline:1px solid var(--green)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+.ring-area{display:flex;align-items:center;gap:18px}
+.ring{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;
+ background:conic-gradient(var(--green) 0 72%,#26352b 72% 100%);flex-shrink:0}
+.ring-inner{width:82px;height:82px;background:#111913;border-radius:50%;
+ display:grid;place-items:center;text-align:center;font-size:12px}
+.empty{color:var(--muted);font-size:13px;padding:14px 0}
+footer{text-align:center;color:#647168;font-size:10px;margin:35px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<h1>My Fitness Tracker</h1>
-<div class="sub">Mi diario de entrenamiento y progreso</div>
+<header>
+ <div><div class="brand">MY FITNESS TRACKER</div>
+ <div class="sub">YOUR PROGRESS. YOUR DATA.</div></div>
+ <div class="date-label" id="todayLabel"></div>
+</header>
 
-<nav>
-<button onclick="show('home')">Inicio</button>
-<button onclick="show('workout')">Entrenamiento</button>
-<button onclick="show('body')">Composición</button>
-<button onclick="show('records')">Récords</button>
+<nav id="nav">
+ <button class="active" onclick="show('home',this)">Inicio</button>
+ <button onclick="show('calendar',this)">Calendario</button>
+ <button onclick="show('workout',this)">Entrenamiento</button>
+ <button onclick="show('routines',this)">Mis rutinas</button>
+ <button onclick="show('cardio',this)">Cardio</button>
+ <button onclick="show('body',this)">Composición</button>
+ <button onclick="show('analytics',this)">Analíticas</button>
 </nav>
 
 <main id="app"></main>
+<footer>MY FITNESS TRACKER · YOUR PERSONAL FITNESS SPACE</footer>
 
 <script>
-const getData=()=>JSON.parse(localStorage.getItem('fitness')||'{"workouts":[],"body":[],"records":[]}');
+const getData=()=>JSON.parse(localStorage.getItem('fitness')||
+ '{"workouts":[],"body":[],"records":[]}');
 const save=d=>localStorage.setItem('fitness',JSON.stringify(d));
 const app=document.getElementById('app');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const val=id=>document.getElementById(id)?.value||'';
+const num=x=>Number(x)||0;
+const fmt=x=>Number(x||0).toLocaleString('en-US',{maximumFractionDigits:1});
+const dateNow=new Date();
+document.getElementById('todayLabel').textContent=
+ dateNow.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
 
-function show(page){
-let d=getData();
-if(page==='home'){
-app.innerHTML=`
-<h2>Mi progreso</h2>
-<div class="card"><div class="small">Sesiones registradas</div><div class="metric">${d.workouts.length}</div></div>
-<div class="card"><div class="small">Mediciones corporales</div><div class="metric">${d.body.length}</div></div>
-<div class="card"><div class="small">Récords personales</div><div class="metric">${d.records.length}</div></div>
-<h2>Actividad reciente</h2>
-${d.workouts.slice(-5).reverse().map(w=>`<div class="item">${w.date} · ${w.type}<div class="small">${w.duration} min · ${w.distance||0} millas · ${w.calories||0} kcal</div></div>`).join('')||'<p class="sub">Todavía no hay entrenamientos.</p>'}
-<button onclick="exportData()">Exportar mis datos</button>`;
+function monday(d){
+ let x=new Date(d);x.setHours(0,0,0,0);
+ x.setDate(x.getDate()-(x.getDay()+6)%7);return x;
 }
-if(page==='workout'){
-app.innerHTML=`
-<h2>Registrar entrenamiento</h2>
-<div class="card">
-<label>Fecha</label><input id="date" type="date" value="${today()}">
-<label>Tipo de actividad</label>
-<select id="type"><option>Pesas - tren superior</option><option>Pesas - tren inferior</option><option>Caminadora</option><option>Caminata exterior</option><option>Pilates</option><option>Descanso activo</option><option>Otro</option></select>
-<label>Duración (minutos)</label><input id="duration" type="number">
-<label>Distancia (millas)</label><input id="distance" type="number" step=".01">
-<label>Calorías quemadas</label><input id="calories" type="number">
-<label>Velocidad promedio (mph)</label><input id="speed" type="number" step=".1">
-<label>Inclinación</label><input id="incline" type="number" step=".1">
-<label>Notas</label><textarea id="notes"></textarea>
-<button class="primary" onclick="addWorkout()">Guardar entrenamiento</button>
-</div>
-<h2>Historial</h2>
-${d.workouts.slice().reverse().map(w=>`<div class="item">${w.date} · ${w.type}<div class="small">${w.duration} min · ${w.distance} mi · ${w.calories} kcal</div></div>`).join('')}`;
+function weekData(offset=0){
+ let start=monday(new Date());start.setDate(start.getDate()+offset*7);
+ let end=new Date(start);end.setDate(end.getDate()+7);
+ return getData().workouts.filter(w=>{let d=new Date(w.date+'T12:00:00');return d>=start&&d<end});
 }
-if(page==='body'){
-app.innerHTML=`
-<h2>Composición corporal</h2>
-<div class="card">
-<label>Fecha</label><input id="date" type="date" value="${today()}">
-<label>Peso (kg)</label><input id="weight" type="number" step=".01">
-<label>Masa grasa (kg)</label><input id="fat" type="number" step=".01">
-<label>Grasa corporal (%)</label><input id="percent" type="number" step=".1">
-<label>Masa muscular (kg)</label><input id="muscle" type="number" step=".01">
-<label>Método de medición</label><select id="method"><option>InBody</option><option>Báscula doméstica</option><option>Otro</option></select>
-<button class="primary" onclick="addBody()">Guardar medición</button>
-</div>
-<h2>Historial de mediciones</h2>
-${d.body.slice().reverse().map(b=>`<div class="item">${b.date}<div class="small">${b.weight} kg · ${b.percent}% grasa · ${b.muscle} kg músculo</div></div>`).join('')}`;
+function total(arr,key){return arr.reduce((s,x)=>s+num(x[key]),0)}
+function show(page,btn){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.toggle('active',page==='home');
+ const d=getData();
+ if(page==='home')home(d);
+ if(page==='calendar')calendar(d);
+ if(page==='workout')workout(d);
+ if(page==='routines')routines();
+ if(page==='cardio')cardio(d);
+ if(page==='body')bodyPage(d);
+ if(page==='analytics')analytics(d);
+ window.scrollTo(0,0);
 }
-if(page==='records'){
-app.innerHTML=`
-<h2>Récords personales</h2>
-<div class="card">
-<label>Ejercicio</label><input id="exercise" placeholder="Ej. Hip thrust">
-<label>Fecha</label><input id="date" type="date" value="${today()}">
-<label>Peso (lb)</label><input id="weight" type="number" step=".5">
-<label>Repeticiones</label><input id="reps" type="number">
-<label>Notas</label><textarea id="notes"></textarea>
-<button class="primary" onclick="addRecord()">Guardar récord</button>
-</div>
-${d.records.slice().reverse().map(r=>`<div class="item">${r.exercise}<div class="small">${r.weight} lb · ${r.reps} repeticiones · ${r.date}</div></div>`).join('')}`;
+function home(d){
+ let w=weekData(),prev=weekData(-1);
+ let miles=total(w,'distance'),cal=total(w,'calories');
+ let strength=w.filter(x=>x.type.toLowerCase().includes('pesas')).length;
+ let last=d.workouts.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+ app.innerHTML=`
+ <section class="hero">
+  <div class="eyebrow">YOUR FITNESS JOURNEY</div>
+  <h1>Keep showing up<span class="green">.</span></h1>
+  <p style="margin:0">Cada entrenamiento cuenta. Sigue construyendo tu progreso.</p>
+  <div style="margin-top:20px" class="ring-area">
+   <div class="ring"><div class="ring-inner"><b class="green">${w.length}</b><br>sesiones</div></div>
+   <div><div class="metric">${fmt(miles)} mi</div><div class="sub">Millas esta semana</div>
+   <div class="small" style="margin-top:12px">${fmt(cal)} kcal quemadas esta semana</div></div>
+  </div>
+ </section>
+ <div class="section-head"><h2>Esta semana</h2><span class="pill">SEMANA ACTUAL</span></div>
+ <div class="grid">
+  <div class="metric-card"><div class="metric">${fmt(miles)}</div><div class="metric-label">MILLAS CAMINADAS</div></div>
+  <div class="metric-card"><div class="metric">${fmt(cal)}</div><div class="metric-label">KCAL QUEMADAS</div></div>
+  <div class="metric-card"><div class="metric">${w.length}</div><div class="metric-label">SESIONES</div></div>
+  <div class="metric-card"><div class="metric">${strength}</div><div class="metric-label">SESIONES DE PESAS</div></div>
+ </div>
+ <h2>Comparación semanal</h2>
+ <div class="card">
+  <div class="section-head"><span class="sub">Millas</span><b>${fmt(miles)} <span class="small">vs ${fmt(total(prev,'distance'))}</span></b></div>
+  <div class="bar-wrap"><div class="bar" style="width:${Math.min(100,miles/Math.max(1,miles,total(prev,'distance'))*100)}%"></div></div>
+  <div class="section-head"><span class="sub">Calorías</span><b>${fmt(cal)} <span class="small">vs ${fmt(total(prev,'calories'))}</span></b></div>
+  <div class="bar-wrap"><div class="bar" style="width:${Math.min(100,cal/Math.max(1,cal,total(prev,'calories'))*100)}%"></div></div>
+ </div>
+ <div class="section-head"><h2>Actividad reciente</h2><button class="secondary" onclick="show('workout')">+ Añadir</button></div>
+ <div class="card">${last.length?last.map(workoutItem).join(''):'<div class="empty">Tu actividad aparecerá aquí cuando registres entrenamientos.</div>'}</div>
+ <button class="action" onclick="show('workout')">REGISTRAR ENTRENAMIENTO</button>`;
 }
+function workoutItem(w){
+ return `<div class="item"><b>${escapeHtml(w.type||'Entrenamiento')}</b>
+ <div class="small">${w.date} · ${fmt(w.duration)} min · ${fmt(w.distance)} mi · ${fmt(w.calories)} kcal</div></div>`;
 }
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-function today(){return new Date().toLocaleDateString('en-CA')}
+function workout(d){
+ app.innerHTML=`
+ <div class="eyebrow green">LOG YOUR SESSION</div><h1>Entrenamiento</h1>
+ <p class="sub">Registra tus pesas, cardio y días de descanso.</p>
+ <div class="card">
+ <label>Fecha</label><input id="date" type="date" value="${today()}">
+ <label>Tipo de entrenamiento</label>
+ <select id="type">
+  <option>Pesas tren superior + cardio</option>
+  <option>Pesas tren superior + core + cardio</option>
+  <option>Pesas tren inferior + cardio</option>
+  <option>Pesas tren superior</option>
+  <option>Pesas tren inferior</option>
+  <option>Cardio - caminadora</option>
+  <option>Cardio - caminata exterior</option>
+  <option>Cardio - bicicleta</option>
+  <option>Pilates</option>
+  <option>Descanso</option>
+  <option>Descanso activo</option>
+  <option>Otro</option>
+ </select>
+ <div class="row">
+  <div><label>Duración pesas (min)</label><input id="strength" type="number" min="0" placeholder="Ej. 45"></div>
+  <div><label>Duración cardio (min)</label><input id="cardioMin" type="number" min="0" placeholder="Ej. 30"></div>
+ </div>
+ <div class="row">
+  <div><label>Distancia (millas)</label><input id="distance" type="number" step=".01" min="0" placeholder="0.00"></div>
+  <div><label>Calorías quemadas</label><input id="calories" type="number" min="0" placeholder="0"></div>
+ </div>
+ <div class="row">
+  <div><label>Velocidad promedio (mph)</label><input id="speed" type="number" step=".1" placeholder="—"></div>
+  <div><label>Inclinación</label><input id="incline" type="number" step=".1" placeholder="—"></div>
+ </div>
+ <label>¿Incluyó core?</label><select id="core"><option value="no">No</option><option value="yes">Sí</option></select>
+ <label>Notas</label><textarea id="notes" rows="3" placeholder="Ejercicios, pesos, sensaciones..."></textarea>
+ <button class="action" onclick="addWorkout()">GUARDAR SESIÓN</button>
+ </div>
+ <h2>Historial</h2><div class="card">${d.workouts.slice().reverse().map(workoutItem).join('')||'<div class="empty">Aún no hay sesiones registradas.</div>'}</div>`;
+}
 function addWorkout(){
-let d=getData();
-d.workouts.push({date:val('date'),type:val('type'),duration:val('duration'),distance:val('distance'),calories:val('calories'),speed:val('speed'),incline:val('incline'),notes:val('notes')});
-save(d);show('workout');alert('Entrenamiento guardado');
+ let d=getData(),type=val('type'),rest=type==='Descanso';
+ let strength=num(val('strength')),cardio=num(val('cardioMin'));
+ let duration=strength+cardio;
+ if(!rest&&!duration)duration=num(val('duration'));
+ d.workouts.push({date:val('date'),type,duration,
+ strength_minutes:strength,cardio_minutes:cardio,core_included:val('core')==='yes',
+ distance:rest?0:val('distance'),calories:rest?0:val('calories'),
+ speed:val('speed'),incline:val('incline'),notes:val('notes')});
+ save(d);alert('¡Sesión guardada!');show('workout');
+}
+function calendar(d){
+ let start=monday(new Date()),days=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+ let cells='';
+ for(let i=0;i<7;i++){
+  let x=new Date(start);x.setDate(x.getDate()+i);
+  let key=x.toLocaleDateString('en-CA');
+  let entries=d.workouts.filter(w=>w.date===key);
+  let rest=entries.some(w=>w.type==='Descanso');
+  cells+=`<div class="day ${entries.length?'work':''} ${rest?'rest':''} ${key===today()?'today':''}">
+   ${days[i]}<strong>${x.getDate()}</strong>${entries.length?(rest?'REST':'<span class="dot"></span>'):'—'}</div>`;
+ }
+ let history=d.workouts.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ app.innerHTML=`<div class="eyebrow green">YOUR SCHEDULE</div><h1>Calendario</h1>
+ <p class="sub">Tu semana de actividad y recuperación.</p>
+ <div class="card"><div class="section-head"><h3>Esta semana</h3><span class="pill">7 DÍAS</span></div>
+ <div class="day-grid">${cells}</div><p class="small">Verde: actividad · REST: descanso · Borde verde: hoy</p></div>
+ <div class="section-head"><h2>Registro de días</h2><button class="secondary" onclick="show('workout')">+ Añadir día</button></div>
+ <div class="card">${history.length?history.map(workoutItem).join(''):'<div class="empty">Todavía no hay días registrados.</div>'}</div>`;
+}
+function routines(){
+ app.innerHTML=`<div class="eyebrow green">TRAINING PLAN</div><h1>Mis rutinas</h1>
+ <p class="sub">Tu espacio para consultar tus días de entrenamiento.</p>
+ <div class="card"><span class="pill">TREN SUPERIOR</span><h2>Upper body</h2>
+ <div class="item">Lat pulldown <span class="small">· Espalda</span></div>
+ <div class="item">Standing dumbbell row <span class="small">· Espalda</span></div>
+ <div class="item">Rear delt fly <span class="small">· Hombro posterior</span></div>
+ <div class="item">Lateral raise <span class="small">· Hombros</span></div>
+ <div class="item">Arnold press <span class="small">· Hombros</span></div></div>
+ <div class="card"><span class="pill">TREN INFERIOR</span><h2>Lower body</h2>
+ <div class="item">Hip thrust <span class="small">· Glúteos</span></div>
+ <div class="item">Kas bridge <span class="small">· Glúteos</span></div>
+ <div class="item">Lying femoral curl <span class="small">· Femoral</span></div>
+ <div class="item">Reverse lunges <span class="small">· Pierna</span></div>
+ <div class="item">Runner kick - pulley <span class="small">· Glúteos</span></div>
+ <div class="item">Calf raise <span class="small">· Pantorrilla</span></div></div>
+ <div class="card"><span class="pill">UPPER BODY 2</span><h2>Upper + arms</h2>
+ <div class="item">Chest press machine</div><div class="item">Close grip bench press</div>
+ <div class="item">T fly lying</div><div class="item">Tricep rope pushdown</div></div>`;
+}
+function cardio(d){
+ let sessions=d.workouts.filter(w=>/cardio|caminadora|caminata|bicicleta|pilates/i.test(w.type));
+ app.innerHTML=`<div class="eyebrow green">MOVE MORE</div><h1>Cardio</h1>
+ <p class="sub">Tus caminatas, caminadora y sesiones cardiovasculares.</p>
+ <div class="grid">
+  <div class="metric-card"><div class="metric">${fmt(total(sessions,'distance'))}</div><div class="metric-label">MILLAS REGISTRADAS</div></div>
+  <div class="metric-card"><div class="metric">${fmt(total(sessions,'calories'))}</div><div class="metric-label">KCAL QUEMADAS</div></div>
+ </div>
+ <button class="action" onclick="show('workout')">REGISTRAR CARDIO</button>
+ <h2>Historial de cardio</h2><div class="card">${sessions.slice().reverse().map(workoutItem).join('')||'<div class="empty">Tus sesiones de cardio aparecerán aquí.</div>'}</div>`;
+}
+function bodyPage(d){
+ app.innerHTML=`<div class="eyebrow green">BODY METRICS</div><h1>Composición corporal</h1>
+ <p class="sub">Registra y observa tus cambios a lo largo del tiempo.</p>
+ <div class="card">
+ <label>Fecha</label><input id="date" type="date" value="${today()}">
+ <div class="row"><div><label>Peso (kg)</label><input id="weight" type="number" step=".01"></div>
+ <div><label>Masa grasa (kg)</label><input id="fat" type="number" step=".01"></div></div>
+ <div class="row"><div><label>Grasa corporal (%)</label><input id="percent" type="number" step=".1"></div>
+ <div><label>Masa muscular (kg)</label><input id="muscle" type="number" step=".01"></div></div>
+ <div class="row"><div><label>Músculo (%)</label><input id="musclePercent" type="number" step=".1"></div>
+ <div><label>Método</label><select id="method"><option>InBody</option><option>Báscula doméstica</option><option>Otro</option></select></div></div>
+ <label>Notas</label><textarea id="bodyNotes" rows="2"></textarea>
+ <button class="action" onclick="addBody()">GUARDAR MEDICIÓN</button></div>
+ <h2>Historial de mediciones</h2><div class="card">${d.body.slice().reverse().map(b=>
+ `<div class="item"><b>${b.date}</b><div class="small">${fmt(b.weight)} kg · ${fmt(b.fat)} kg grasa · ${fmt(b.percent)}% grasa corporal · ${fmt(b.muscle)} kg músculo</div></div>`
+ ).join('')||'<div class="empty">Aún no hay mediciones.</div>'}</div>`;
 }
 function addBody(){
-let d=getData();
-d.body.push({date:val('date'),weight:val('weight'),fat:val('fat'),percent:val('percent'),muscle:val('muscle'),method:val('method')});
-save(d);show('body');alert('Medición guardada');
+ let d=getData();
+ d.body.push({date:val('date'),weight:val('weight'),fat:val('fat'),
+ percent:val('percent'),muscle:val('muscle'),musclePercent:val('musclePercent'),
+ method:val('method'),notes:val('bodyNotes')});
+ save(d);alert('¡Medición guardada!');show('body');
 }
-function addRecord(){
-let d=getData();
-d.records.push({exercise:val('exercise'),date:val('date'),weight:val('weight'),reps:val('reps'),notes:val('notes')});
-save(d);show('records');alert('Récord guardado');
+function analytics(d){
+ let w=weekData(),days=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],start=monday(new Date());
+ let bars='';
+ for(let i=0;i<7;i++){
+  let x=new Date(start);x.setDate(x.getDate()+i);
+  let key=x.toLocaleDateString('en-CA');
+  let entries=w.filter(a=>a.date===key),m=total(entries,'distance'),c=total(entries,'calories');
+  bars+=`<div class="item"><div class="section-head"><b>${days[i]} ${x.getDate()}</b><span class="small">${fmt(m)} mi · ${fmt(c)} kcal</span></div>
+  <div class="bar-wrap"><div class="bar" style="width:${Math.min(100,m/4*100)}%"></div></div></div>`;
+ }
+ app.innerHTML=`<div class="eyebrow green">YOUR DATA</div><h1>Analíticas</h1>
+ <p class="sub">Un vistazo a tu constancia y actividad.</p>
+ <div class="grid">
+ <div class="metric-card"><div class="metric">${fmt(total(w,'distance'))}</div><div class="metric-label">MILLAS ESTA SEMANA</div></div>
+ <div class="metric-card"><div class="metric">${fmt(total(w,'calories'))}</div><div class="metric-label">KCAL ESTA SEMANA</div></div></div>
+ <h2>Actividad por día</h2><div class="card">${bars}</div>
+ <h2>Composición corporal</h2><div class="card">
+ ${d.body.length?d.body.slice().reverse().slice(0,5).map(b=>
+ `<div class="item"><b>${b.date}</b><div class="small">${fmt(b.weight)} kg · ${fmt(b.percent)}% grasa · ${fmt(b.muscle)} kg músculo</div></div>`
+ ).join(''):'<div class="empty">Agrega mediciones para ver tu evolución.</div>'}</div>
+ <button class="secondary" onclick="exportData()">EXPORTAR MIS DATOS</button>`;
 }
-function val(id){return document.getElementById(id).value}
 function exportData(){
-let blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mis-datos-fitness.json';a.click();
-URL.revokeObjectURL(a.href);
+ let blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='my-fitness-tracker-backup.json';a.click();URL.revokeObjectURL(a.href);
 }
 show('home');
 </script>
