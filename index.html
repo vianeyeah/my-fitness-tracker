@@ -88,7 +88,7 @@ footer{text-align:center;color:#647168;font-size:10px;margin:35px 0}
  <button class="active" onclick="show('home',this)">Inicio</button>
  <button onclick="show('calendar',this)">Calendario</button>
  <button onclick="show('workout',this)">Entrenamiento</button>
- <button onclick="show('routines',this)">Mis rutinas</button>
+ <button onclick="show('routines',this)">Ejercicios</button>
  <button onclick="show('cardio',this)">Cardio</button>
  <button onclick="show('body',this)">Composición</button>
  <button onclick="show('analytics',this)">Analíticas</button>
@@ -244,24 +244,54 @@ function calendar(d){
  <div class="card">${history.length?history.map(workoutItem).join(''):'<div class="empty">Todavía no hay días registrados.</div>'}</div>`;
 }
 function routines(){
- app.innerHTML=`<div class="eyebrow green">TRAINING PLAN</div><h1>Mis rutinas</h1>
- <p class="sub">Tu espacio para consultar tus días de entrenamiento.</p>
- <div class="card"><span class="pill">TREN SUPERIOR</span><h2>Upper body</h2>
- <div class="item">Lat pulldown <span class="small">· Espalda</span></div>
- <div class="item">Standing dumbbell row <span class="small">· Espalda</span></div>
- <div class="item">Rear delt fly <span class="small">· Hombro posterior</span></div>
- <div class="item">Lateral raise <span class="small">· Hombros</span></div>
- <div class="item">Arnold press <span class="small">· Hombros</span></div></div>
- <div class="card"><span class="pill">TREN INFERIOR</span><h2>Lower body</h2>
- <div class="item">Hip thrust <span class="small">· Glúteos</span></div>
- <div class="item">Kas bridge <span class="small">· Glúteos</span></div>
- <div class="item">Lying femoral curl <span class="small">· Femoral</span></div>
- <div class="item">Reverse lunges <span class="small">· Pierna</span></div>
- <div class="item">Runner kick - pulley <span class="small">· Glúteos</span></div>
- <div class="item">Calf raise <span class="small">· Pantorrilla</span></div></div>
- <div class="card"><span class="pill">UPPER BODY 2</span><h2>Upper + arms</h2>
- <div class="item">Chest press machine</div><div class="item">Close grip bench press</div>
- <div class="item">T fly lying</div><div class="item">Tricep rope pushdown</div></div>`;
+ app.innerHTML=`
+ <div class="eyebrow green">EXERCISE LIBRARY</div>
+ <h1>Ejercicios</h1>
+ <p class="sub">Tu biblioteca personal de entrenamiento.</p>
+
+ <div class="card">
+ <span class="pill">PIERNA Y GLÚTEOS</span>
+ <div class="item">Leg Press</div>
+ <div class="item">Bulgarian Split Squat en Leg Press</div>
+ <div class="item">Hip Thrust en Smith</div>
+ <div class="item">Leg Extension</div>
+ <div class="item">Cable Hip Abduction</div>
+ <div class="item">Kas Bridge en Smith</div>
+ <div class="item">Femoral acostada</div>
+ <div class="item">Reverse Lunges con peso</div>
+ <div class="item">Runner Kickback en polea</div>
+ <div class="item">Elevación de pantorrillas en máquina</div>
+ </div>
+
+ <div class="card">
+ <span class="pill">ESPALDA, HOMBROS Y BÍCEPS</span>
+ <div class="item">Lat Pulldown</div>
+ <div class="item">Seated Row</div>
+ <div class="item">Single Dumbbell Row</div>
+ <div class="item">Rear Delt Fly con mancuernas</div>
+ <div class="item">Lateral Raise</div>
+ <div class="item">Front Raise</div>
+ <div class="item">Arnold Press</div>
+ <div class="item">Biceps Curl o Hammer Curl</div>
+ </div>
+
+ <div class="card">
+ <span class="pill">PECHO Y TRÍCEPS</span>
+ <div class="item">Chest Press en máquina</div>
+ <div class="item">Press acostada cerrado al pecho</div>
+ <div class="item">T-Fly acostada con mancuernas</div>
+ <div class="item">Extensión de tríceps con cuerda</div>
+ <div class="item">Patada de tríceps con mancuerna</div>
+ </div>
+
+ <div class="card">
+ <span class="pill">CORE</span>
+ <div class="item">Standing March</div>
+ <div class="item">Around the World</div>
+ <div class="item">Woodchopper</div>
+ <div class="item">Dead Bug</div>
+ <div class="item">Crunches con piernas apoyadas en el piso</div>
+ </div>`;
 }
 function cardio(d){
  let sessions=d.workouts.filter(w=>/cardio|caminadora|caminata|bicicleta|pilates/i.test(w.type));
